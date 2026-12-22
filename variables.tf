@@ -94,6 +94,16 @@ variable "ipv6_cidr_block_network_border_group" {
   default     = null
 }
 
+variable "internet_gateway_timeouts" {
+  type = object({
+    create = string
+    update = string
+    delete = string
+  })
+  description = "Timeouts (in `go` duration format) for creating, updating, and destroying the Internet Gateway"
+  default     = null
+}
+
 variable "instance_tenancy" {
   type        = string
   description = "A tenancy option for instances launched into the VPC"
