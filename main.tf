@@ -96,7 +96,17 @@ resource "aws_internet_gateway" "default" {
   count = local.internet_gateway_enabled ? 1 : 0
 
   vpc_id = aws_vpc.default[0].id
-  tags   = module.igw_label.tags
+
+  dynamic "timeouts" {
+    for_each = local.enabled && var.internet_gateway_timeouts != null ? [true] : []
+    content {
+      create = lookup(var.internet_gateway_timeouts, "create", null)
+      update = lookup(var.internet_gateway_timeouts, "update", null)
+      delete = lookup(var.internet_gateway_timeouts, "delete", null)
+    }
+  }
+
+  tags = module.igw_label.tags
 }
 
 resource "aws_egress_only_internet_gateway" "default" {
